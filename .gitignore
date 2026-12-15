@@ -1,0 +1,11 @@
+# Bun 依赖
+/node_modules/
+
+# 原始教材和音频
+/resources/
+
+# Excel 工作簿，学习记录转为 CSV 后提交
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb

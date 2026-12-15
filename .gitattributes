@@ -1,0 +1,3 @@
+# 保留 CSV 的记录分隔符和字段内换行。
+*.csv -text
+*.sqlite binary
