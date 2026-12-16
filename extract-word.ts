@@ -1,7 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import ExcelJS from 'exceljs'
 
 function parseArgs(args: string[]) {
   const mode = args.length === 2 ? 'train' : args.shift()
@@ -14,7 +13,12 @@ function parseArgs(args: string[]) {
   return { mode, from, to }
 }
 
-async function main() {
+function csvField(value: unknown) {
+  const text = value == null ? '' : String(value)
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
+}
+
+function main() {
   const { mode, from, to } = parseArgs(Bun.argv.slice(2))
   using db = new Database(resolve(import.meta.dir, 'study/textbook.sqlite'), { readonly: true })
   const fields = mode === 'train' ? 'seq, word, reading, chinese' : 'seq, chinese, NULL AS answer'
@@ -25,27 +29,14 @@ async function main() {
     throw Error(`无法完整导出 ${from}–${to}，请检查编号范围（1–${last}）。`)
   }
 
-  const book = new ExcelJS.Workbook()
-  const sheet = book.addWorksheet(mode, { views: [{ state: 'frozen', ySplit: 1 }] })
-  sheet.columns = query.columnNames.map(header => ({
-    header,
-    width: header === 'seq' ? 9 : header === 'chinese' ? 42 : 36,
-    style: { font: { name: 'Yu Gothic', size: 12 }, alignment: { vertical: 'middle' } },
-  }))
-  sheet.addRows(rows)
-  sheet.eachRow((row, index) => {
-    row.height = index === 1 ? 28 : 24
-  })
-  const header = sheet.getRow(1)
-  header.font = { name: 'Yu Gothic', size: 12, bold: true, color: { argb: 'FFFFFFFF' } }
-  header.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF205764' } }
-  if (mode === 'test') sheet.getColumn(3).numFmt = '@'
-
-  const file = `${mode}-${from}-${to}.xlsx`
-  const data = await book.xlsx.writeBuffer()
+  const lines = [
+    query.columnNames.map(csvField).join(','),
+    ...rows.map(row => row.map(csvField).join(',')),
+  ]
+  const file = mode === 'test' ? `${mode}-${from}-${to}-1.csv` : `${mode}-${from}-${to}.csv`
   // 同名文件可能是已经填写过的答卷。
   try {
-    writeFileSync(file, new Uint8Array(data), { flag: 'wx' })
+    writeFileSync(file, '\uFEFF' + lines.join('\r\n'), { flag: 'wx' })
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'EEXIST')
       throw Error(`${file} 已存在，请先移走或重命名已有文件。`)
@@ -54,7 +45,9 @@ async function main() {
   console.log(`已导出 ${rows.length} 条单词到 ${resolve(file)}`)
 }
 
-main().catch(error => {
-  console.error(error.message)
+try {
+  main()
+} catch (error) {
+  console.error((error as Error).message)
   process.exitCode = 1
-})
+}
