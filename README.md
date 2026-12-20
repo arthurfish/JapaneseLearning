@@ -36,6 +36,7 @@
   - 文件保存在当前工作目录，同名文件已存在时会停止，避免覆盖答卷。
 - **Excel 转 CSV**（[excel-to-csv.ts](./excel-to-csv.ts)，历史 `.xlsx` 转换用）：
   - `bun excel-to-csv.ts <path.xlsx>` → 在同目录生成带 BOM 的 UTF-8 同名 `.csv`，保留空答案列与换行。
+- **MiniMax 日语语音合成**：已配置本地 `resources/Minimax-api-key.txt`（`t2a_v2` 接口），模型单价、计费规则、音色推荐与日语批量生成避坑详见 [resources/tts.md](./resources/tts.md)。
 
 ## 练习文件与批改规范
 
@@ -50,4 +51,4 @@
 ## 同步与备份
 
 - 日常练习直接以 UTF-8 BOM `.csv` 存入 `study/` 提交（Git 忽略 `.xlsx` 等 Excel 文件）。
-- `data/`、`study/textbook.sqlite` 与 `resources/note.md` 随仓库提交；`resources/` 下的教材 PDF 与音频被 Git 忽略，需单独备份。
+- `data/`、`study/textbook.sqlite`、`resources/note.md` 与 `resources/tts.md` 随仓库提交；`resources/` 下的教材 PDF、音频与本地 API 密钥文件（如 `Minimax-api-key.txt`）被 Git 忽略，需单独备份且不得提交。

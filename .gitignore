@@ -1,9 +1,10 @@
 # Bun 依赖
 /node_modules/
 
-# 原始教材和音频（保留资源索引 note.md）
+# 原始教材和音频（保留资源索引 note.md 与语音说明 tts.md）
 /resources/*
 !/resources/note.md
+!/resources/tts.md
 
 # Excel 工作簿，学习记录转为 CSV 后提交
 *.xlsx
