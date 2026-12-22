@@ -31,7 +31,7 @@
 需要 [Bun](https://bun.sh/)，首次使用运行 `bun install --frozen-lockfile`。
 
 - **导出单词表**（[extract-word.ts](./extract-word.ts)，当前 `words.seq` 范围 1–1324，输出带 BOM 的 UTF-8 CSV）：
-  - `bun extract-word.ts <from> <to>` → 输出 `train-<from>-<to>.csv`（`seq`、`word`、`reading`、`chinese`）
+  - `bun extract-word.ts <from> <to>` → 输出 `train-<from>-<to>.csv`（`seq`、`word`、`chinese`、`reading`）
   - `bun extract-word.ts test <from> <to>` → 输出 `test-<from>-<to>-1.csv`（`seq`、`chinese`、`answer`）
   - 文件保存在当前工作目录，同名文件已存在时会停止，避免覆盖答卷。
 - **Excel 转 CSV**（[excel-to-csv.ts](./excel-to-csv.ts)，历史 `.xlsx` 转换用）：
@@ -42,7 +42,7 @@
 
 - **标准格式**：本项目所有学习表和默写卷统一采用 **UTF-8 with BOM** 编码、**CRLF（`\r\n`）** 换行、RFC 4180 转义的 `.csv`，暂不使用 Excel 格式。
 - **`study/` 命名规范**：
-  - 学习表：`train-<from>-<to>.csv`（字段：`seq,word,reading,chinese`）
+  - 学习表：`train-<from>-<to>.csv`（字段：`seq,word,chinese,reading`）
   - 默写卷：`test-<from>-<to>-<轮次>.csv`（字段：`seq,chinese,answer`）；第 1 轮为全量默写，第 2 轮起为上一轮错题重测。
 - **默写与重测规则**：
   - 默写只填假名（外来语用片假名），多读音可用 `・` 或 `／` 分隔，不会留空或填 `？`。

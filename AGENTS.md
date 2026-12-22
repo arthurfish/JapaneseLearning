@@ -6,7 +6,7 @@
 
 1. **标准文件格式**：所有新建或导出的学习表、默写卷必须使用 **UTF-8 with BOM**（`\uFEFF`）编码、**CRLF（`\r\n`）** 换行、RFC 4180 转义的 `.csv`；暂不生成 `.xlsx` 等 Excel 文件。
 2. **`study/` 命名与字段**：
-   - 学习表：`train-<from>-<to>.csv`（`seq,word,reading,chinese`）
+   - 学习表：`train-<from>-<to>.csv`（`seq,word,chinese,reading`）
    - 默写卷：`test-<from>-<to>-<轮次>.csv`（`seq,chinese,answer`，保留末尾空答案列）
 3. **批改与重测**：判定分 `正确`、`可接受`、`需订正` 三档，直接在对话中反馈，不生成批改文件；生成重测卷时仅抽取上一轮 `需订正` 的题目，并新建下一轮编号文件（如 `-2.csv`、`-3.csv`）。
 4. **禁止覆盖答卷**：不得覆盖用户已填写的默写卷或修改原答卷内容。

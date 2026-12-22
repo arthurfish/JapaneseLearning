@@ -21,7 +21,7 @@ function csvField(value: unknown) {
 function main() {
   const { mode, from, to } = parseArgs(Bun.argv.slice(2))
   using db = new Database(resolve(import.meta.dir, 'study/textbook.sqlite'), { readonly: true })
-  const fields = mode === 'train' ? 'seq, word, reading, chinese' : 'seq, chinese, NULL AS answer'
+  const fields = mode === 'train' ? 'seq, word, chinese, reading' : 'seq, chinese, NULL AS answer'
   const query = db.query(`SELECT ${fields} FROM words WHERE seq BETWEEN ? AND ? ORDER BY seq`)
   const rows = query.values(from, to)
   if (rows.length !== to - from + 1) {
