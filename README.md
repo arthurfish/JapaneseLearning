@@ -36,6 +36,8 @@
   - 文件保存在当前工作目录，同名文件已存在时会停止，避免覆盖答卷。
 - **Excel 转 CSV**（[excel-to-csv.ts](./excel-to-csv.ts)，历史 `.xlsx` 转换用）：
   - `bun excel-to-csv.ts <path.xlsx>` → 在同目录生成带 BOM 的 UTF-8 同名 `.csv`，保留空答案列与换行。
+- **备份学习文件元数据**（[backup-metadata.ts](./backup-metadata.ts)）：
+  - `bun backup-metadata.ts` → 扫描 `study/*.csv` 增量更新 `study/metadata.csv`（`file,created_at,modified_at,sha256`）；内容哈希未变的行自动锁定原时间戳，避免重新克隆覆盖历史时间。
 - **MiniMax 日语语音合成**：已配置本地 `resources/Minimax-api-key.txt`（`t2a_v2` 接口），模型单价、计费规则、音色推荐与日语批量生成避坑详见 [resources/tts.md](./resources/tts.md)。
 
 ## 练习文件与批改规范
@@ -44,6 +46,7 @@
 - **`study/` 命名规范**：
   - 学习表：`train-<from>-<to>.csv`（字段：`seq,word,chinese,reading`）
   - 默写卷：`test-<from>-<to>-<轮次>.csv`（字段：`seq,chinese,answer`）；第 1 轮为全量默写，第 2 轮起为上一轮错题重测。
+  - 元数据清单：`metadata.csv`（字段：`file,created_at,modified_at,sha256`，由 [backup-metadata.ts](./backup-metadata.ts) 维护），用于补充 Git 不保存的文件创建/修改时间（ISO 8601 带时区）；增量同步时若已有文件 `sha256` 未变化则锁定原时间戳，仅在新增或内容变更时更新，防止重新克隆覆盖历史时间。
 - **默写与重测规则**：
   - 默写只填假名（外来语用片假名），多读音可用 `・` 或 `／` 分隔，不会留空或填 `？`。
   - 批改判定分三档：`正确`、`可接受`、`需订正`；批改直接在对话中给出，不额外落盘批改文件；下一轮重测仅抽取 `需订正` 题目，新建下一轮编号文件，不覆盖已有答卷。
