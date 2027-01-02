@@ -1,5 +1,12 @@
-# Bun 依赖
-/node_modules/
+# Bun / Node 依赖（含子目录）
+node_modules/
+dist/
+
+# 本地临时工具与打包文件
+/tmp/
+/n5-751-900-studio/
+*.tar
+node_modules.zip
 
 # 原始教材和音频（保留资源索引 note.md 与语音说明 tts.md）
 /resources/*
